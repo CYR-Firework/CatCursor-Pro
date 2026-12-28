@@ -1,0 +1,4 @@
+/dist/native/pets/*.ccp binary -delta
+/dist/native/pets/*.cca binary -delta
+/dist/native/CatCursor.exe binary -delta
+/dist/native/yarn.bin binary -delta

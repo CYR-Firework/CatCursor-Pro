@@ -1,0 +1,166 @@
+:root {
+    --ink:#233e3a;
+    --teal:#20584f;
+    --muted:#647570;
+    --line:#e4e5de;
+    --paper:#fffefa;
+    font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:#f8f7f2;
+    font-synthesis:none;
+}
+* {box-sizing:border-box}
+body {margin:0 auto; width:min(1260px,94%); padding:0 0 44px}
+button,select,input {font:inherit; color:inherit; cursor:pointer}
+button,select {border:0; background:none; padding:0}
+button {display:inline-flex; align-items:center; justify-content:center; gap:6px}
+button:disabled {opacity:.35;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,.more:focus-within {
+    outline:3px solid #e69a48; outline-offset:3px;
+}
+button:not(:disabled):hover,select:hover {color:var(--teal)}
+button[hidden] {display:none}
+button, .pill, .more {transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+.symbols {position:absolute;width:0;height:0}
+.icon {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p {margin:0}
+header,.brand,main,.caption,.label,.playback,.camera,.pill,#themes,#filters,.choices {display:flex;align-items:center}
+header {height:88px;justify-content:space-between;border-bottom:1px solid #dedfd7;margin-bottom:28px}
+.brand {gap:12px}
+.brand b {display:block;font-size:23px;letter-spacing:-.9px;line-height:1.2}
+.brand span {font-size:12px;letter-spacing:3px;color:var(--muted)}
+#help {font-size:13px;border:1px solid #d9ded8;padding:7px 13px;border-radius:12px;background:var(--paper)}
+main {align-items:flex-start; gap:clamp(22px,3vw,44px)}
+.collection {width:48%;flex:none}
+h1 {font-size:clamp(23px,2vw,30px);letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+#count {font:600 14px "Segoe UI",sans-serif;padding:3px 10px;background:#e4ece3;color:#487066;border-radius:18px;letter-spacing:0}
+#filters {gap:6px;margin:18px 0 20px;flex-wrap:wrap}
+#filters button {font-size:14px;border-radius:40px;padding:7px clamp(11px,1.1vw,19px);color:#526661}
+#filters button:hover {background:#edf0e9}
+#filters button[aria-pressed=true],#toggle {background:var(--teal);color:white}
+#cats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile {
+    isolation:isolate; position:relative; flex-direction:column; gap:2px;
+    padding:6px 0 12px; border-radius:19px; background:var(--tile);
+    box-shadow:inset 0 0 0 1px #354f4110; overflow:hidden;
+}
+.tile:hover {transform:translateY(-3px);box-shadow:0 4px 10px #26382212}
+.tile[aria-pressed=true] {box-shadow:inset 0 0 0 2.5px var(--teal)}
+.tile canvas {width:100%;max-height:clamp(96px,13vh,132px);object-fit:contain;aspect-ratio:1.16;pointer-events:none}
+.tile b {font-size:14px;font-weight:600}
+.tile small {position:absolute;left:12px;top:9px;color:#526460aa;font:600 11px "Segoe UI",sans-serif;letter-spacing:.4px}
+.tile .icon {display:none;position:absolute;right:8px;top:8px;background:var(--teal);color:white;border-radius:50%;padding:3px;width:21px;height:21px}
+.tile[aria-pressed=true] .icon {display:block}
+.studio {
+    min-width:0; flex:1; position:sticky; top:12px; background:var(--paper); border:1px solid #dedfd9;
+    border-radius:26px; overflow:hidden; box-shadow:0 14px 35px #2c453709,0 2px 4px #2c453704;
+}
+#stage {
+    position:relative; height:clamp(342px,47vh,480px); isolation:isolate;
+    background:radial-gradient(ellipse at 50% 48%,#e7f1df,#c8e3d9);
+}
+#stage[data-bg=dark] {background:radial-gradient(ellipse at center,#374957,#1c2732);color:#fafbf2}
+#stage[data-bg=grid],[data-bg=grid]::before {
+    background:conic-gradient(#e1e6e3 25%,white 0 50%,#e1e6e3 0 75%,white 0) 0 0 / 24px 24px;
+}
+.caption,.camera {position:absolute;left:0;right:0;justify-content:space-between;pointer-events:none}
+.caption {top:0;align-items:flex-start;padding:22px 24px;z-index:1}
+h2 {font-size:24px;line-height:1.3;letter-spacing:.3px}
+#about {font-size:13px;opacity:.8;margin-top:5px}
+#themes,.pill {pointer-events:auto;border-radius:32px;background:#ffffffe0;box-shadow:0 2px 5px #26383208;color:var(--ink)}
+#themes {gap:10px;padding:9px 12px}
+#themes button {width:18px;height:18px;position:relative;border-radius:50%}
+#themes button::before {content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #1d373021}
+#themes button[data-bg=light]::before {background:#c6e1d2}
+#themes button[data-bg=dark]::before {background:#2c3b4e}
+#themes button[data-bg=grid]::before {background-size:9px 9px}
+#themes button[aria-pressed=true] {outline:2px solid var(--teal);outline-offset:2px}
+.twinkle {position:absolute;pointer-events:none;opacity:.87;color:white;z-index:-1}
+.one {left:21%;top:47%;width:27px;height:27px}
+.two {left:26%;top:43%;width:11px;height:11px}
+.three {right:23%;top:30%;width:18px;height:18px}
+#viewer {display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#viewer:active {cursor:grabbing}
+.camera {bottom:17px;padding:0 20px;gap:6px;font-size:12px}
+.tip {opacity:.74}
+.pill {padding:3px 4px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill button {border-radius:50%;width:29px;height:29px;font-size:19px}
+.pill button:not(:disabled):hover,.playback button:not(#toggle):hover,#help:hover {background:#e9f0e9}
+.pill output {text-align:center;min-width:38px}
+.pill .icon {width:16px;height:16px}
+#right .icon {transform:scaleX(-1)}
+#reset {border-left:1px solid var(--line);border-radius:0 20px 20px 0;margin-left:3px;padding-left:3px}
+.panel {padding:0 24px 25px}
+.playback {gap:7px;padding:16px 0;border-bottom:1px solid var(--line)}
+.playback button {border-radius:50%;width:29px;height:29px;flex:none}
+#toggle {width:38px;height:38px}
+#toggle:hover {background:#31776c}
+.playback output {font:600 13px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#seek {flex:1;min-width:30px;margin:0 10px;accent-color:var(--teal);height:6px}
+#speed {background:#f4f4ef;border-radius:9px;font-size:13px;padding:5px 4px;margin-left:5px}
+.label {margin:18px 0 9px;gap:10px}
+h3 {font-size:15px}
+.label span {font-size:12px;color:var(--muted)}
+.choices {gap:6px;flex-wrap:wrap}
+.choices button,.more {
+    display:flex;justify-content:center;align-items:center;flex:1;min-width:max-content;
+    border-radius:10px;border:1px solid var(--line);background:#fbfaf6;
+    padding:8px 9px;font-size:14px;cursor:pointer;
+}
+.choices button:hover,.more:hover {background:#edf2ed}
+.choices [aria-pressed=true],.more.selected {background:#e1efe7;color:#1c564c;font-weight:600;border-color:#6a9b8b}
+.more {position:relative}
+.more .icon {width:14px}
+.more select {position:absolute;inset:0;opacity:0;width:100%;height:100%}
+dialog {border:none;border-radius:24px;color:var(--ink);width:min(392px,92%);padding:26px;background:var(--paper)}
+dialog::backdrop {background:#132c2880}
+dialog button {float:right;width:30px;height:30px;font-size:24px}
+dl {display:grid;grid-template-columns:1fr auto;gap:16px}
+dd {text-align:right;font-weight:600}
+dialog p {font-size:14px;color:var(--muted)}
+@media(min-width:901px) and (max-width:1160px){
+    .collection {width:45%}
+    .tile small {left:8px;top:7px;font-size:10px}
+    #cats {gap:8px}
+    .tip {display:none}
+    .panel {padding:0 15px 18px}
+    .choices {gap:4px}
+    .choices button,.more {padding:8px 6px;font-size:13px}
+}
+@media(max-height:790px) and (min-width:901px) {
+    header {height:70px;margin-bottom:18px}
+    #filters {margin:10px 0 14px}
+    #stage {height:clamp(308px,44vh,348px)}
+    .panel {padding-bottom:16px}
+    .playback {padding:10px 0}
+    .label {margin:11px 0 7px}
+}
+@media(max-width:900px){
+    body {max-width:680px;width:94%}
+    header {height:72px;margin-bottom:14px}
+    .brand svg {width:41px;height:41px}
+    .brand b {font-size:19px}
+    main {flex-direction:column-reverse;align-items:stretch}
+    .studio {position:static;flex:none}
+    .collection {width:auto}
+    #stage {height:clamp(302px,42vh,410px)}
+    #filters {margin:10px 0 14px}
+}
+@media(max-width:560px){
+    .tip {display:none}
+    .panel {padding:0 12px 14px}
+    .camera {padding:0 12px;bottom:10px}
+    .caption {padding:15px}
+    .caption h2 {font-size:20px}
+    #about {font-size:12px}
+    .playback {padding:10px 0;gap:2px}
+    #toggle {width:32px;height:32px}
+    #seek {margin:0 6px}
+    .choices {gap:4px}
+    .choices button,.more {font-size:13px;padding:7px 6px}
+    .label {margin:10px 0 6px}
+    #cats {grid-template-columns:repeat(3,1fr);gap:8px}
+    #filters {gap:3px}
+    #filters button {padding:6px 9px;font-size:13px}
+    .tile small {left:8px;top:7px}
+}

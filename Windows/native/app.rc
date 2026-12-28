@@ -1,6 +1,6 @@
 #include <windows.h>
 101 ICON "../../Assets/AppIcon.ico"
-102 RCDATA "../../dist/native/frames.bin"
+102 RCDATA "../../dist/native/yarn.bin"
 1 RT_MANIFEST "../app.manifest"
 1 VERSIONINFO
  FILEVERSION 1,2,0,0

@@ -1,5 +1,14 @@
 .DS_Store
-dist/
+/dist/*
+!/dist/native/
+/dist/native/*
+!/dist/native/CatCursor.exe
+!/dist/native/catalog.h
+!/dist/native/yarn.bin
+!/dist/native/pets/
+/dist/native/pets/*
+!/dist/native/pets/*.ccp
+!/dist/native/pets/*.cca
 *.app/
 *.zip
 *.dSYM/

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>猫咪模型展示厅 · CatCursor</title>
+  <link rel="stylesheet" href="gallery/studio.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7Z"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 4 4 8l4 4M4 8h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-width="3"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15h6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0Q13.5 10.5 24 12 13.5 13.5 12 24 10.5 13.5 0 12 10.5 10.5 12 0"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 52 52" width="50" height="50" aria-hidden="true">
+        <rect x="1" y="1" width="50" height="50" rx="16" fill="#204d47"/>
+        <path d="M10 26 11 12Q11 9 14 11L22 17Q26 16 30 17L38 11Q41 9 41 13L42 28Q43 41 26 41T10 26" fill="#fff4d7"/>
+        <path d="M30 17 38 11Q41 9 41 13L42 25Q33 26 30 17" fill="#ef985d"/>
+        <g fill="#204d47"><ellipse cx="19" cy="27" rx="2" ry="3"/><ellipse cx="33" cy="27" rx="2" ry="3"/></g>
+        <path d="M22 32q2 3 4 0 2 3 4 0" fill="none" stroke="#204d47" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <div><b>CatCursor</b><span>猫猫光标</span></div>
+    </div>
+    <button id="help"><svg class="icon"><use href="#keyboard"/></svg>快捷键</button>
+  </header>
+  <main>
+    <section class="collection" aria-labelledby="title">
+      <h1 id="title">猫咪模型展示厅 <span id="count"></span></h1>
+      <nav id="filters" aria-label="模型分类"></nav>
+      <div id="cats" role="group" aria-label="猫咪外观"></div>
+    </section>
+    <section class="studio" aria-label="模型预览">
+      <div id="stage" data-bg="light">
+        <div class="caption">
+          <div aria-live="polite"><h2 id="name"></h2><p id="about"></p></div>
+          <div id="themes" role="group" aria-label="预览背景">
+            <button data-bg="light" aria-label="浅色背景" title="浅色背景"></button>
+            <button data-bg="dark" aria-label="深色背景" title="深色背景"></button>
+            <button data-bg="grid" aria-label="透明网格" title="透明网格"></button>
+          </div>
+        </div>
+        <svg class="icon twinkle one"><use href="#spark"/></svg>
+        <svg class="icon twinkle two"><use href="#spark"/></svg>
+        <svg class="icon twinkle three"><use href="#spark"/></svg>
+        <canvas id="viewer" width="840" height="624" aria-label="拖动旋转，滚轮缩放，双击重置视角"></canvas>
+        <div class="camera">
+          <div class="pill">
+            <button id="left" title="向左旋转 15°" aria-label="向左旋转"><svg class="icon"><use href="#rotate"/></svg></button>
+            <output id="angle"></output>
+            <button id="right" title="向右旋转 15°" aria-label="向右旋转"><svg class="icon"><use href="#rotate"/></svg></button>
+          </div>
+          <span class="tip">拖动旋转 · 滚轮缩放</span>
+          <div class="pill">
+            <button id="minus" title="缩小" aria-label="缩小">−</button>
+            <output id="zoom"></output>
+            <button id="plus" title="放大" aria-label="放大">+</button>
+            <button id="reset" title="重置视角" aria-label="重置视角"><svg class="icon"><use href="#undo"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="playback">
+          <button id="prevFrame" aria-label="上一帧" title="上一帧"><svg class="icon"><use href="#back"/></svg></button>
+          <button id="toggle"><svg class="icon"><use href="#pause"/></svg></button>
+          <button id="nextFrame" aria-label="下一帧" title="下一帧"><svg class="icon"><use href="#next"/></svg></button>
+          <input type="range" min="1" id="seek" aria-label="动画帧">
+          <output id="counter"></output>
+          <select id="speed" aria-label="播放速度" title="播放速度">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option>
+            <option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+          </select>
+        </div>
+        <div class="label"><h3>体型</h3><span id="bodyHint"></span></div>
+        <div id="bodies" class="choices" role="group" aria-label="选择体型"></div>
+        <div class="label"><h3>动作</h3><span id="actionHint"></span></div>
+        <div id="actions" class="choices" role="group" aria-label="选择动作">
+          <label class="more"><span>更多</span><svg class="icon"><use href="#down"/></svg>
+            <select id="extra" aria-label="更多动作"></select>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog aria-labelledby="shortcuts">
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2 id="shortcuts">快捷键</h2>
+    <dl>
+      <dt>播放 / 暂停</dt><dd>空格</dd>
+      <dt>上一帧 / 下一帧</dt><dd>←　→</dd>
+      <dt>旋转视角</dt><dd>A　D</dd>
+      <dt>缩小 / 放大</dt><dd>−　+</dd>
+      <dt>重置视角</dt><dd>R</dd>
+    </dl>
+    <p>选中体型后切换猫咪，可对比同一体型的不同花色。选择「默认」恢复各自的推荐体型。</p>
+  </dialog>
+  <script src="Resources/cat.js"></script>
+  <script src="Resources/yarn.js"></script>
+  <script src="Windows/native/cat-animations.js"></script>
+  <script src="gallery/markings.js"></script>
+  <script src="gallery/models.js"></script>
+  <script src="gallery/studio.js"></script>
+</body>
+</html>
